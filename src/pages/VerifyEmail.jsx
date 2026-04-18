@@ -12,6 +12,11 @@ export default function VerifyEmail() {
   const { showToast } = useToast();
 
   const checkVerification = async () => {
+    if (!auth.currentUser) {
+      showToast("Session expired. Please sign in again.", "error");
+      navigate("/login");
+      return;
+    }
     setChecking(true);
     try {
       await auth.currentUser.reload();
@@ -29,6 +34,11 @@ export default function VerifyEmail() {
   };
 
   const resendEmail = async () => {
+    if (!auth.currentUser) {
+      showToast("Session expired. Please sign in again.", "error");
+      navigate("/login");
+      return;
+    }
     setResending(true);
     try {
       await sendEmailVerification(auth.currentUser);
@@ -41,7 +51,11 @@ export default function VerifyEmail() {
   };
 
   const handleSignOut = async () => {
-    await signOut(auth);
+    try {
+      await signOut(auth);
+    } catch {
+      // proceed to login regardless
+    }
     navigate("/login");
   };
 

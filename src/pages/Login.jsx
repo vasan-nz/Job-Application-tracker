@@ -21,12 +21,12 @@ export default function Login() {
       if (!user.emailVerified) {
         await signOut(auth);
         showToast("Please verify your email before logging in.", "error");
-        setLoading(false);
         return;
       }
       navigate("/dashboard");
     } catch (err) {
       showToast(err.message, "error");
+    } finally {
       setLoading(false);
     }
   };

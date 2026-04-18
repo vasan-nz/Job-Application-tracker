@@ -41,16 +41,27 @@ export default function useJobs(user) {
   }, [fetchJobs]);
 
   const addJob = async (jobData) => {
-    const newJob = {
+    const optimisticId = `optimistic-${Date.now()}`;
+    const optimisticJob = {
+      id: optimisticId,
       ...jobData,
       userId: user.uid,
-      createdAt: serverTimestamp(),
+      createdAt: { toDate: () => new Date() },
     };
-    const docRef = await addDoc(collection(db, "jobs"), newJob);
-    setJobs((prev) => [
-      { id: docRef.id, ...newJob, createdAt: { toDate: () => new Date() } },
-      ...prev,
-    ]);
+    setJobs((prev) => [optimisticJob, ...prev]);
+    try {
+      const docRef = await addDoc(collection(db, "jobs"), {
+        ...jobData,
+        userId: user.uid,
+        createdAt: serverTimestamp(),
+      });
+      setJobs((prev) =>
+        prev.map((j) => (j.id === optimisticId ? { ...j, id: docRef.id } : j))
+      );
+    } catch (err) {
+      setJobs((prev) => prev.filter((j) => j.id !== optimisticId));
+      throw err;
+    }
   };
 
   const updateJobStatus = async (jobId, newStatus) => {

@@ -31,6 +31,7 @@ export default function Signup() {
       navigate("/verify-email");
     } catch (err) {
       showToast(err.message, "error");
+    } finally {
       setLoading(false);
     }
   };
