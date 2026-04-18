@@ -60,6 +60,8 @@ export default function JobForm({ onAdd }) {
     <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <button
         onClick={() => setOpen((p) => !p)}
+        aria-expanded={open}
+        aria-controls="job-form-body"
         className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors"
       >
         <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
@@ -74,7 +76,7 @@ export default function JobForm({ onAdd }) {
       </button>
 
       {open && (
-        <form onSubmit={handleSubmit} className="px-5 pb-5 border-t border-slate-200 dark:border-slate-700 pt-4">
+        <form id="job-form-body" onSubmit={handleSubmit} className="px-5 pb-5 border-t border-slate-200 dark:border-slate-700 pt-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <Input
               label="Company *"
@@ -90,19 +92,19 @@ export default function JobForm({ onAdd }) {
             />
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+              <label htmlFor="platform" className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                 Platform
               </label>
-              <select value={platform} onChange={(e) => setPlatform(e.target.value)} className={selectClass}>
+              <select id="platform" value={platform} onChange={(e) => setPlatform(e.target.value)} className={selectClass}>
                 {PLATFORMS.map((p) => <option key={p}>{p}</option>)}
               </select>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+              <label htmlFor="status" className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                 Status
               </label>
-              <select value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
+              <select id="status" value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
                 {STATUSES.map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
