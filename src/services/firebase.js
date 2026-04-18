@@ -3,17 +3,14 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBHglHr0OBTth9rQnoR99d0cpGKYiYgLDU",
-  authDomain: "job-app-95e76.firebaseapp.com",
-  projectId: "job-app-95e76",
-  storageBucket: "job-app-95e76.firebasestorage.app",
-  messagingSenderId: "33333082055",
-  appId: "1:33333082055:web:31f079d972ad773790cbe2"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
-// Services you will use
 export const auth = getAuth(app);
 export const db = getFirestore(app);
